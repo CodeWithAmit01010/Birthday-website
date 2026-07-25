@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎉</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Custom Cursor & Trail -->
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-follower" id="cursorFollower"></div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader-content">
+            <div class="heart-loader"><i class="fa-solid fa-heart"></i></div>
+            <h2>Unwrapping Your Surprise...</h2>
+        </div>
+    </div>
+
+    <!-- Canvas Layer for Fireworks & Confetti -->
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- Floating Background Elements -->
+    <div class="background-container" id="bgContainer"></div>
+
+    <!-- Floating Music Player -->
+    <div class="music-player-card glass">
+        <div class="player-info">
+            <i class="fa-solid fa-music music-icon"></i>
+            <span class="track-title">Birthday Melody</span>
+        </div>
+        <div class="player-controls">
+            <button id="playPauseBtn" class="btn-icon"><i class="fa-solid fa-play"></i></button>
+            <i class="fa-solid fa-volume-high vol-icon"></i>
+            <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.7">
+        </div>
+        <audio id="bgMusic" loop src="assets/music.mp3"></audio>
+    </div>
+
+    <!-- Header Clock & Date -->
+    <header class="top-bar glass">
+        <div class="live-date" id="liveDate">Loading date...</div>
+        <div class="live-clock" id="liveClock">00:00:00 AM</div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="hero-content">
+            <div class="profile-wrapper">
+                <div class="profile-glow"></div>
+                <img src="assets/photo1.jpg" alt="Birthday Person" class="profile-img">
+                <div class="floating-badge"><i class="fa-solid fa-crown"></i></div>
+            </div>
+            <h1 class="gradient-text hero-title">🎉 Happy Birthday <span id="birthdayName">Someone Special</span> 🎂</h1>
+            <p class="hero-subtitle">"A special day for a very special person ❤️"</p>
+            <a href="#message" class="btn-primary glow-btn ripple-btn">Open Your Surprise <i class="fa-solid fa-gift"></i></a>
+        </div>
+    </section>
+
+    <!-- Countdown Timer -->
+    <section class="section-padding" id="countdown">
+        <div class="container text-center">
+            <h2 class="section-title">Counting Down To Next Birthday ✨</h2>
+            <div class="timer-grid">
+                <div class="timer-card glass hover-3d"><span id="days">00</span><label>Days</label></div>
+                <div class="timer-card glass hover-3d"><span id="hours">00</span><label>Hours</label></div>
+                <div class="timer-card glass hover-3d"><span id="minutes">00</span><label>Minutes</label></div>
+                <div class="timer-card glass hover-3d"><span id="seconds">00</span><label>Seconds</label></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Typewriter Birthday Message Section -->
+    <section class="section-padding" id="message">
+        <div class="container">
+            <div class="message-card glass hover-3d">
+                <h2 class="section-title">A Special Letter For You 💌</h2>
+                <div class="typewriter-container">
+                    <p id="typewriterText"></p><span class="cursor-blink">|</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Journey Timeline Section -->
+    <section class="section-padding" id="timeline">
+        <div class="container">
+            <h2 class="section-title">Our Magical Journey 📖</h2>
+            <div class="timeline-wrapper">
+                <div class="timeline-item reveal-on-scroll">
+                    <div class="timeline-icon"><i class="fa-solid fa-heart"></i></div>
+                    <div class="timeline-content glass hover-3d">
+                        <h3>Childhood Bonds 🧸</h3>
+                        <p>Growing up together with endless smiles, shared laughter, and unforgettable family moments.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal-on-scroll">
+                    <div class="timeline-icon"><i class="fa-solid fa-seedling"></i></div>
+                    <div class="timeline-content glass hover-3d">
+                        <h3>Endless Conversations 💬</h3>
+                        <p>From random talks to heartwarming advice, every moment spent together brings pure joy.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal-on-scroll">
+                    <div class="timeline-icon"><i class="fa-solid fa-cake-candles"></i></div>
+                    <div class="timeline-content glass hover-3d">
+                        <h3>Special Milestones 🎂</h3>
+                        <p>Celebrating life’s victories, big or small, and standing proud of who you’ve become.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal-on-scroll">
+                    <div class="timeline-icon"><i class="fa-solid fa-infinity"></i></div>
+                    <div class="timeline-content glass hover-3d">
+                        <h3>Always Family ❤️</h3>
+                        <p>No matter where life takes us, this warm bond will stay strong forever.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Gallery Section -->
+    <section class="section-padding" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Precious Moments 📸</h2>
+            <div class="masonry-gallery" id="galleryGrid">
+                <!-- 10 Images -->
+                <div class="gallery-item glass reveal-on-scroll"><img src="assets/photo1.jpg" alt="Memory 1"></div>
+                <div class="gallery-item glass reveal-on-scroll"><img src="assets/photo2.jpg" alt="Memory 2"></div>
+                <div class="gallery-item glass reveal-on-scroll"><img src="assets/photo3.jpg" alt="Memory 3"></div>
+                <div class="gallery-item glass reveal-on-scroll"><img src="assets/photo4.jpg" alt="Memory 4"></div>
+                <div class="gallery-item glass reveal-on-scroll"><img src="assets/photo5.jpg" alt="Memory 5"></div>
+                <div class="gallery-item glass reveal-on-scroll"><img src="assets/photo6.jpg" alt="Memory 6"></div>
+                <div class="gallery-item glass reveal-on-scroll"><img src="assets/photo7.jpg" alt="Memory 7"></div>
+                <div class="gallery-item glass reveal-on-scroll"><img src="assets/photo8.jpg" alt="Memory 8"></div>
+                <div class="gallery-item glass reveal-on-scroll"><img src="assets/photo9.jpg" alt="Memory 9"></div>
+                <div class="gallery-item glass reveal-on-scroll"><img src="assets/photo10.jpg" alt="Memory 10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memory Cards Section -->
+    <section class="section-padding" id="memories">
+        <div class="container">
+            <h2 class="section-title">Sweet Highlights 🌟</h2>
+            <div class="memory-grid">
+                <div class="memory-card glass hover-3d reveal-on-scroll">
+                    <img src="assets/photo2.jpg" alt="Highlight 1">
+                    <div class="card-body">
+                        <h3>Unforgettable Trip</h3>
+                        <p>That incredible day where every single second was pure happiness.</p>
+                    </div>
+                </div>
+                <div class="memory-card glass hover-3d reveal-on-scroll">
+                    <img src="assets/photo4.jpg" alt="Highlight 2">
+                    <div class="card-body">
+                        <h3>Endless Laughter</h3>
+                        <p>Inside jokes and moments that made our stomachs hurt from laughing.</p>
+                    </div>
+                </div>
+                <div class="memory-card glass hover-3d reveal-on-scroll">
+                    <img src="assets/photo6.jpg" alt="Highlight 3">
+                    <div class="card-body">
+                        <h3>Quiet Celebrations</h3>
+                        <p>Simple moments that turned into lifelong core memories.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reasons Why You Are Special Section -->
+    <section class="section-padding" id="reasons">
+        <div class="container">
+            <h2 class="section-title">10 Reasons Why You Are Special 💖</h2>
+            <div class="reasons-grid">
+                <div class="reason-card glass hover-3d reveal-on-scroll"><h3>❤️ Your Smile</h3><p>It brightens up even the darkest of days effortlessly.</p></div>
+                <div class="reason-card glass hover-3d reveal-on-scroll"><h3>🌸 Your Kindness</h3><p>You care for everyone with an open and warm heart.</p></div>
+                <div class="reason-card glass hover-3d reveal-on-scroll"><h3>😊 Your Caring Nature</h3><p>You always check on others and offer comfort.</p></div>
+                <div class="reason-card glass hover-3d reveal-on-scroll"><h3>✨ Your Dreams</h3><p>Your passion and ambitions inspire everyone nearby.</p></div>
+                <div class="reason-card glass hover-3d reveal-on-scroll"><h3>🌹 Your Love</h3><p>The gentle, unconditional warmth you share daily.</p></div>
+                <div class="reason-card glass hover-3d reveal-on-scroll"><h3>🌟 Your Energy</h3><p>You bring positivity and life into every room you enter.</p></div>
+                <div class="reason-card glass hover-3d reveal-on-scroll"><h3>🎶 Your Humor</h3><p>Your silly jokes never fail to put a big smile on my face.</p></div>
+                <div class="reason-card glass hover-3d reveal-on-scroll"><h3>💡 Your Wisdom</h3><p>Always knowing the right words to say when needed most.</p></div>
+                <div class="reason-card glass hover-3d reveal-on-scroll"><h3>🛡️ Your Loyalty</h3><p>A true friend who stays through thick and thin.</p></div>
+                <div class="reason-card glass hover-3d reveal-on-scroll"><h3>👑 Just Being You</h3><p>There is nobody else in this world quite like you!</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Birthday Quote Carousel -->
+    <section class="section-padding" id="quotes">
+        <div class="container">
+            <div class="quote-card glass text-center hover-3d">
+                <i class="fa-solid fa-quote-left quote-icon"></i>
+                <p id="quoteDisplay" class="quote-text">Loading inspiration...</p>
+                <i class="fa-solid fa-quote-right quote-icon"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Big Interactive Surprise Button Section -->
+    <section class="section-padding text-center" id="surprise">
+        <div class="container">
+            <h2 class="section-title">Ready For Your Final Gift? 🎁</h2>
+            <button id="surpriseBtn" class="btn-primary glow-btn luxury-btn ripple-btn">
+                🎁 Click For Surprise
+            </button>
+        </div>
+    </section>
+
+    <!-- Interactive Wishes Wall Section -->
+    <section class="section-padding" id="wishes">
+        <div class="container">
+            <h2 class="section-title">Leave a Birthday Wish ✍️</h2>
+            <div class="wish-form-wrapper glass mb-4">
+                <form id="wishForm">
+                    <input type="text" id="wishName" placeholder="Your Name" required class="glass-input">
+                    <textarea id="wishText" placeholder="Write your birthday wishes here..." required class="glass-input"></textarea>
+                    <button type="submit" class="btn-primary ripple-btn">Post Wish ❤️</button>
+                </form>
+            </div>
+            <div class="wishes-grid" id="wishesGrid"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section glass text-center">
+        <p>Made with <i class="fa-solid fa-heart beating-heart"></i> for <span id="footerName">Someone Special</span></p>
+    </footer>
+
+    <!-- Scroll To Top Button -->
+    <button id="scrollTopBtn" class="scroll-top-btn"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- Fullscreen Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <button class="lightbox-nav prev" id="lightboxPrev"><i class="fa-solid fa-chevron-left"></i></button>
+        <img src="" alt="Expanded View" id="lightboxImg">
+        <button class="lightbox-nav next" id="lightboxNext"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <!-- Surprise Modal Popup -->
+    <div class="modal" id="surpriseModal">
+        <div class="modal-content glass text-center">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <div class="modal-body">
+                <h2>🎉 SURPRISE! 🎉</h2>
+                <p class="modal-message">Happy Birthday <span id="modalName">Someone Special</span>! ❤️<br>May your year be filled with unbounded joy, success, and incredible adventures!</p>
+                <div class="modal-decor">✨ 💖 🎈 🎂 🥂 ✨</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
