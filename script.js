@@ -1,7 +1,7 @@
 /* --- Global Configuration & Settings --- */
 const CONFIG = {
-    personName: "Priyanka",
-    birthdayDate: "2026-07-26T00:00:00", // Format: YYYY-MM-DDTHH:mm:ss
+    personName: "Sangita",
+    birthdayDate: "2026-11-27T00:00:00", // Format: YYYY-MM-DDTHH:mm:ss
     typewriterMessage: "Happy Birthday! Every moment spent with you is a priceless gift. May your day be filled with pure joy, surrounding love, and memories that last forever! ✨❤️",
     quotes: [
         "\"Count your age by friends, not years. Count your life by smiles, not tears.\" - John Lennon",
